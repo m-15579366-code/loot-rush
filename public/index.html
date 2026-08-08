@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>LOOT RUSH</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="screen-loading" class="screen active">
+  <div class="loading-wrap">
+    <h1 class="logo">LOOT<span>RUSH</span></h1>
+    <div class="progress-bar"><div id="loading-fill" class="progress-fill"></div></div>
+    <p id="loading-tip" class="tip">Rare chests are usually found in dangerous areas.</p>
+  </div>
+</div>
+
+<!-- MAIN MENU -->
+<div id="screen-menu" class="screen">
+  <div class="menu-bg"></div>
+  <div class="menu-panel">
+    <h1 class="logo">LOOT<span>RUSH</span></h1>
+    <input id="nickname-input" maxlength="16" placeholder="Your nickname" />
+    <button class="btn btn-primary" id="btn-quick-match">QUICK MATCH</button>
+    <button class="btn" id="btn-create-room">CREATE ROOM</button>
+    <div class="row">
+      <input id="join-code-input" maxlength="6" placeholder="ROOM CODE" />
+      <button class="btn" id="btn-join-room">JOIN</button>
+    </div>
+    <p id="menu-error" class="error-text"></p>
+    <p class="conn-status" id="conn-status">Connecting to server...</p>
+  </div>
+</div>
+
+<!-- LOBBY -->
+<div id="screen-lobby" class="screen">
+  <div class="lobby-panel">
+    <div class="lobby-header">
+      <h2>ROOM <span id="lobby-code">------</span></h2>
+      <span id="lobby-count">0/30</span>
+    </div>
+    <div id="lobby-players" class="lobby-players"></div>
+    <div class="lobby-actions">
+      <button class="btn" id="btn-leave-room">Leave Room</button>
+      <button class="btn btn-primary" id="btn-ready">READY</button>
+      <button class="btn btn-primary hidden" id="btn-host-start">START MATCH</button>
+    </div>
+    <div id="countdown-banner" class="countdown-banner hidden"></div>
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="screen-game" class="screen">
+  <canvas id="game-canvas"></canvas>
+
+  <div class="hud-top">
+    <div class="hud-timer" id="hud-timer">05:00</div>
+    <div class="hud-players" id="hud-players">0 alive</div>
+  </div>
+
+  <div class="hud-left" id="event-banner"></div>
+
+  <div class="hud-right" id="mini-leaderboard"></div>
+
+  <canvas id="minimap-canvas" class="minimap"></canvas>
+
+  <div class="hud-bottom">
+    <div class="hud-score">Score: <span id="hud-score">0</span> · Coins: <span id="hud-coins">0</span></div>
+    <div id="interact-prompt" class="interact-prompt hidden">Press E to open</div>
+  </div>
+
+  <div id="loot-popup-layer"></div>
+
+  <!-- mobile controls -->
+  <div class="mobile-controls">
+    <div id="joystick-zone" class="joystick-zone">
+      <div id="joystick-stick" class="joystick-stick"></div>
+    </div>
+    <button id="btn-mobile-interact" class="round-btn">E</button>
+    <button id="btn-mobile-sprint" class="round-btn small">⚡</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="screen-results" class="screen">
+  <div class="results-panel">
+    <h2>MATCH COMPLETE!</h2>
+    <div id="podium" class="podium"></div>
+    <div id="results-list" class="results-list"></div>
+    <button class="btn btn-primary" id="btn-back-lobby">Back to Lobby</button>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/network.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

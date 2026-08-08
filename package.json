@@ -1,0 +1,21 @@
+{
+  "name": "loot-rush",
+  "version": "0.1.0",
+  "description": "Multiplayer Loot Rush - real-time browser battle-royale-lite loot game",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "nanoid": "^3.3.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
